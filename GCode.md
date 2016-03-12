@@ -92,7 +92,6 @@ It is a warning for N# to be presented with a line number different from its act
   - Cutter Compensation Modes: G40
   - Coordinate System Modes: G54, G55, G56, G57, G58, G59
   - Control Modes: G61
-  - Program Flow: M0, M1, M2, M30*
   - Valid Non-Command Words: F, L, P, R, S, T
 
 # GRBL Commands not implemented:
@@ -107,3 +106,4 @@ It is a warning for N# to be presented with a line number different from its act
 * Feed Rate Modes: G93, G94 (Set F to be in 1minute / F#, aka a G command should complete in that much time)
 * Arc IJK Distance Modes: G91.1
 * Coolant Control: M7*, M8, M9
+* Program Flow: M30 (exchange pallet shuttles and end the program. Pressing cycle start will start the program at the beginning of the file)
