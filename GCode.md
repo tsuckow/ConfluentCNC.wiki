@@ -86,14 +86,6 @@ Turn off spindle
 The # is the line number
 It is a warning for N# to be presented with a line number different from its actual line number.
 
-# GRBL Commands to be triaged:
-
-  - Tool Length Offset Modes: G43.1, G49
-  - Cutter Compensation Modes: G40
-  - Coordinate System Modes: G54, G55, G56, G57, G58, G59
-  - Control Modes: G61
-  - Valid Non-Command Words: F, L, P, R, S, T
-
 # GRBL Commands not implemented:
 
 * G10L2, G10L20 (Set Work Coordinate Offsets)
@@ -101,6 +93,10 @@ It is a warning for N# to be presented with a line number different from its act
 * G30 (move to predefined location)
 * G28.1, G30.1: Set Pre-Defined Position
 * G38.2, G38.3, G38.4, G38.5 Probe workpiece
+* Cutter Compensation Modes: G40
+* Tool Length Offset Modes: G43.1, G49
+* Coordinate System Modes: G54, G55, G56, G57, G58, G59
+* Control Modes: G61 (Exact stop at end of each command)
 * G80 Cancel canned motion cycle
 * G92 (Coordinate Offset), G92.1 (Clear Coordinate System Offsets)
 * Feed Rate Modes: G93, G94 (Set F to be in 1minute / F#, aka a G command should complete in that much time)
