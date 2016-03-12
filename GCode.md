@@ -5,6 +5,7 @@ Words to implement and notes about them:
 
 * ```#H``` = High level instruction, only affects Gcode interpretation
 * ```#M``` = Results in motion of X, Y, Z
+* ```#T``` = Results in Tool behaviour change
 
 > WARNING: Momentum may cause overshoot and must be compensated for.
 
@@ -51,6 +52,15 @@ Set units to absolute positioning
 ## G91 ```#H```
 Set units to relative positioning
 
+## M3 [S] ```#T```
+Turn on spindle clockwise (right hand rule) and set to S# rpms
+
+## M4 [S] ```#T```
+Turn on spindle counter-clockwise (right hand rule) and set to S# rpms
+
+## M5 ```#T```
+Turn off spindle
+
 ## N# ```#H```
 The # is the line number
 It is a warning for N# to be presented with a line number different from its actual line number.
@@ -62,18 +72,17 @@ It is a warning for N# to be presented with a line number different from its act
   - Coordinate System Modes: G54, G55, G56, G57, G58, G59
   - Control Modes: G61
   - Program Flow: M0, M1, M2, M30*
-  - Spindle Control: M3, M4, M5
-  - Valid Non-Command Words: F, L, N, P, R, S, T, X, Y, Z
+  - Valid Non-Command Words: F, L, P, R, S, T
 
 # GRBL Commands not implemented:
 
-G10L2, G10L20 (Set Work Coordinate Offsets)
-Plane Select Modes: G17, G18, G19
-G30 (move to predefined location)
-G28.1, G30.1: Set Pre-Defined Position
-G38.2, G38.3, G38.4, G38.5 Probe workpiece
-G80 Cancel canned motion cycle
-G92 (Coordinate Offset), G92.1 (Clear Coordinate System Offsets)
-Feed Rate Modes: G93, G94 (Set F to be in 1minute / F#, aka a G command should complete in that much time)
-Arc IJK Distance Modes: G91.1
-Coolant Control: M7*, M8, M9
+* G10L2, G10L20 (Set Work Coordinate Offsets)
+* Plane Select Modes: G17, G18, G19
+* G30 (move to predefined location)
+* G28.1, G30.1: Set Pre-Defined Position
+* G38.2, G38.3, G38.4, G38.5 Probe workpiece
+* G80 Cancel canned motion cycle
+* G92 (Coordinate Offset), G92.1 (Clear Coordinate System Offsets)
+* Feed Rate Modes: G93, G94 (Set F to be in 1minute / F#, aka a G command should complete in that much time)
+* Arc IJK Distance Modes: G91.1
+* Coolant Control: M7*, M8, M9
