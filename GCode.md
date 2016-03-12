@@ -3,7 +3,7 @@
 # Words
 Words to implement and notes about them:
 
-* ```#H``` = High level instruction, only affects Gcode interpretation
+* ```#H``` = High level instruction, affects Gcode interpretation
 * ```#M``` = Results in motion of X, Y, Z
 * ```#T``` = Results in Tool behaviour change
 
@@ -51,6 +51,27 @@ Set units to absolute positioning
 
 ## G91 ```#H```
 Set units to relative positioning
+
+## M0 [S] ```#T #M #H```
+Stop
+
+Completes previous moves then stops, shutting down all motors and tools.
+
+No further GCode is processed
+
+## M1 [S] ```#T #M```
+Sleep
+
+Completes previous moves then stops, shutting down all motors and tools.
+
+Continues to the next instruction (if available)
+
+## M2 [S] ```#H```
+End Program
+
+No further GCode is processed
+
+> The machine may not be in a safe configuration if the tool is still enabled
 
 ## M3 [S] ```#T```
 Turn on spindle clockwise (right hand rule) and set to S# rpms
